@@ -19,18 +19,19 @@ st.markdown(
         background: #ffffff;
         border: 1px solid #b8d9f0;
         border-radius: 16px;
-        padding: 16px 20px;
-        margin-bottom: 14px;
+        padding: 14px 16px;
+        margin-bottom: 12px;
         box-shadow: 0 4px 14px rgba(15, 41, 66, 0.06);
     }
     .game-title {
-        font-size: 28px;
+        font-size: 24px;
         font-weight: 800;
         color: #0b3c6d;
         margin: 0;
+        line-height: 1.25;
     }
     .game-subtitle {
-        font-size: 14px;
+        font-size: 13px;
         color: #3d648a;
         margin-top: 4px;
     }
@@ -38,83 +39,107 @@ st.markdown(
         background: #ffffff;
         border: 1px solid #c2def2;
         border-radius: 14px;
-        padding: 12px 14px;
+        padding: 10px 12px;
         box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+        margin-bottom: 8px;
     }
     .window-outer {
         background: #ffffff;
         border: 2px solid #8abbe0;
-        border-radius: 20px;
-        height: 255px;
-        padding: 12px;
+        border-radius: 18px;
+        height: 220px;
+        padding: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
         box-shadow: 0 8px 22px rgba(15, 41, 66, 0.09);
-        margin-bottom: 14px;
-        position: relative;
+        margin-bottom: 12px;
         overflow: hidden;
     }
     .window-closed {
         width: 100%;
         height: 100%;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #1d5fa7 0%, #3b82f6 100%);
-        border-bottom: 8px solid #0f3d70;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #1d5fa7 0%, #2563eb 100%);
+        border-bottom: 7px solid #0f3d70;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        color: #ffffff;
+        color: #ffffff !important;
         text-align: center;
+        padding: 8px;
     }
     .window-handle {
-        width: 58px;
-        height: 7px;
+        width: 48px;
+        height: 6px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.65);
-        margin-bottom: 12px;
+        background: rgba(255, 255, 255, 0.7);
+        margin-bottom: 10px;
     }
     .window-label {
-        font-size: 18px;
+        font-size: 16px;
         font-weight: 700;
-        letter-spacing: 0.4px;
+        color: #ffffff !important;
     }
     .window-sub {
-        font-size: 13px;
-        opacity: 0.9;
+        font-size: 12px;
+        color: #e0f2fe !important;
         margin-top: 4px;
     }
     .window-open {
         width: 100%;
         height: 100%;
-        border-radius: 14px;
-        background: linear-gradient(135deg, #eff8ff 0%, #dbeafe 100%);
-        border: 2px solid #22c55e;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+        border: 2px solid #16a34a;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        color: #0b3c6d;
         text-align: center;
+        padding: 8px;
     }
     .revealed-num {
-        font-size: 88px;
+        font-size: 72px;
         font-weight: 900;
         line-height: 1;
-        color: #15803d;
+        color: #15803d !important;
     }
     .revealed-caption {
-        font-size: 15px;
+        font-size: 13px;
         font-weight: 700;
-        color: #166534;
-        margin-top: 8px;
+        color: #166534 !important;
+        margin-top: 6px;
     }
-    .stButton>button {
-        border-radius: 10px;
-        font-weight: 700;
-        height: 46px;
-        font-size: 16px;
+
+    /* Force high-contrast visible text on all buttons across mobile & dark themes */
+    div.stButton > button {
+        background-color: #ffffff !important;
+        color: #0b3c6d !important;
+        border: 2px solid #7cb3dc !important;
+        border-radius: 10px !important;
+        font-weight: 800 !important;
+        height: 46px !important;
+        font-size: 16px !important;
+        padding: 0px 6px !important;
+        opacity: 1 !important;
+    }
+    div.stButton > button:hover {
+        background-color: #dbeafe !important;
+        color: #072849 !important;
+        border-color: #2563eb !important;
+    }
+    div.stButton > button[kind="primary"] {
+        background-color: #1d5fa7 !important;
+        color: #ffffff !important;
+        border: 2px solid #1d5fa7 !important;
+    }
+    div.stButton > button:disabled {
+        background-color: #fee2e2 !important;
+        color: #b91c1c !important;
+        border: 2px solid #f87171 !important;
+        opacity: 1 !important;
     }
 </style>
 """,
@@ -133,7 +158,7 @@ def play_happy_sound(trigger_id: int) -> None:
             const AudioCtx = window.AudioContext || window.webkitAudioContext;
             if (!AudioCtx) return;
             const ctx = new AudioCtx();
-            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            const notes = [523.25, 659.25, 783.99, 1046.50];
             notes.forEach((freq, idx) => {{
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
@@ -159,19 +184,6 @@ def play_happy_sound(trigger_id: int) -> None:
 def pick_target() -> int:
     low, high = (0, 9) if st.session_state.range_mode == "0-9" else (10, 20)
     return random.randint(low, high)
-
-
-def start_next_round_after_win() -> None:
-    """Start the next attempt/round right after a successful guess."""
-    st.session_state.round_number += 1
-    st.session_state.target_number = pick_target()
-    st.session_state.attempts_left = st.session_state.max_attempts
-    st.session_state.wrong_guesses = []
-    st.session_state.window_open = False
-    st.session_state.last_won_number = None
-    st.session_state.feedback = (
-        f"Round {st.session_state.round_number} shuru! Naya number guess karen."
-    )
 
 
 def reset_full_game(custom_msg: str | None = None) -> None:
@@ -218,10 +230,9 @@ if "feedback" not in st.session_state:
 
 
 def handle_guess(num: int) -> None:
-    # If previous win window is open, open/advance seamlessly on next click
-    if st.session_state.window_open:
-        start_next_round_after_win()
-        return
+    if st.session_state.window_open and not st.session_state.round_failed:
+        st.session_state.window_open = False
+        st.session_state.last_won_number = None
 
     if st.session_state.round_failed or num in st.session_state.wrong_guesses:
         return
@@ -236,7 +247,6 @@ def handle_guess(num: int) -> None:
         )
         st.balloons()
         play_happy_sound(st.session_state.celebrate_seq)
-        # Immediately prepare next round behind/after celebration while showing revealed number
         st.session_state.round_number += 1
         st.session_state.target_number = pick_target()
         st.session_state.attempts_left = st.session_state.max_attempts
@@ -251,8 +261,7 @@ def handle_guess(num: int) -> None:
             st.session_state.window_open = True
             st.session_state.last_won_number = st.session_state.target_number
             st.session_state.feedback = (
-                f"Attempts khatam! Sahi number {st.session_state.target_number} tha. "
-                "Naya game shuru karne ke liye Reset dabayen."
+                f"Attempts khatam! Sahi number {st.session_state.target_number} tha."
             )
         else:
             direction = (
@@ -282,7 +291,7 @@ with ctrl_left:
     st.write(f"**Attempts: {st.session_state.max_attempts}**")
     c_dec, c_inc = st.columns(2)
     with c_dec:
-        if st.button("➖ Kam", key="att_dec", use_container_width=True):
+        if st.button("➖", key="att_dec", use_container_width=True):
             if st.session_state.max_attempts > 1:
                 st.session_state.max_attempts -= 1
                 reset_full_game(
@@ -290,7 +299,7 @@ with ctrl_left:
                 )
                 st.rerun()
     with c_inc:
-        if st.button("➕ Zyada", key="att_inc", use_container_width=True):
+        if st.button("➕", key="att_inc", use_container_width=True):
             if st.session_state.max_attempts < 10:
                 st.session_state.max_attempts += 1
                 reset_full_game(
@@ -301,11 +310,11 @@ with ctrl_left:
 
 with ctrl_right:
     st.markdown('<div class="control-card">', unsafe_allow_html=True)
-    st.write(f"**Number Range: {st.session_state.range_mode}**")
+    st.write(f"**Range: {st.session_state.range_mode}**")
     r_col1, r_col2 = st.columns(2)
     with r_col1:
         if st.button(
-            "0 se 9",
+            "0-9",
             key="range_0_9",
             type="primary" if st.session_state.range_mode == "0-9" else "secondary",
             use_container_width=True,
@@ -315,7 +324,7 @@ with ctrl_right:
             st.rerun()
     with r_col2:
         if st.button(
-            "10 se 20",
+            "10-20",
             key="range_10_20",
             type="primary" if st.session_state.range_mode == "10-20" else "secondary",
             use_container_width=True,
@@ -325,21 +334,19 @@ with ctrl_right:
             st.rerun()
     st.markdown("</div>", unsafe_allow_html=True)
 
-st.write("")
-
 # --- Status Strip ---
 st.info(
-    f"**Score:** {st.session_state.score}  |  "
-    f"**Round:** {st.session_state.round_number}  |  "
-    f"**Baaqi Attempts:** {st.session_state.attempts_left}  \n"
+    f"**Score:** {st.session_state.score} | "
+    f"**Round:** {st.session_state.round_number} | "
+    f"**Baaqi:** {st.session_state.attempts_left}\n\n"
     f"{st.session_state.feedback}"
 )
 
 # --- Main Area: Number Boxes (Left) & Mystery Window (Right) ---
-boxes_col, window_col = st.columns([1.25, 1.35])
+boxes_col, window_col = st.columns([1.2, 1.2])
 
 with boxes_col:
-    st.markdown("#### 🔢 Guess Boxes")
+    st.markdown("**🔢 Guess Boxes**")
     numbers = (
         list(range(0, 10))
         if st.session_state.range_mode == "0-9"
@@ -360,12 +367,12 @@ with boxes_col:
                 st.rerun()
 
 with window_col:
-    st.markdown("#### 🪟 Guess Window")
+    st.markdown("**🪟 Guess Window**")
     if st.session_state.window_open and st.session_state.last_won_number is not None:
         caption = (
             "Sahi Guess! Agla attempt tayar hai"
             if not st.session_state.round_failed
-            else "Aakhri / Sahi Number"
+            else "Sahi Number"
         )
         window_html = f"""
         <div class="window-outer">
@@ -376,7 +383,7 @@ with window_col:
         </div>
         """
     else:
-        window_html = f"""
+        window_html = """
         <div class="window-outer">
             <div class="window-closed">
                 <div class="window-handle"></div>
@@ -389,9 +396,9 @@ with window_col:
     st.markdown(window_html, unsafe_allow_html=True)
 
     btn_label = (
-        "▶️ Agla Attempt / Window Band Karen"
+        "▶️ Window Band Karen"
         if st.session_state.window_open and not st.session_state.round_failed
-        else "🔄 Naya Game Shuru Karen"
+        else "🔄 Naya Game"
     )
     if st.button(btn_label, key="action_btn", type="primary", use_container_width=True):
         if st.session_state.window_open and not st.session_state.round_failed:
