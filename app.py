@@ -174,7 +174,7 @@ def play_sound_event(sound_type: str | None, trigger_id: int) -> None:
         """
     elif sound_type == "bad":
         js_body = """
-            const notes = [311.13, 233.08]; // Eb4 -> Bb3 descending buzz/tone
+            const notes = [311.13, 233.08];
             notes.forEach((freq, idx) => {
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
@@ -193,7 +193,7 @@ def play_sound_event(sound_type: str | None, trigger_id: int) -> None:
         """
     elif sound_type == "happy":
         js_body = """
-            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            const notes = [523.25, 659.25, 783.99, 1046.50];
             notes.forEach((freq, idx) => {
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
@@ -248,6 +248,7 @@ def reset_full_game(custom_msg: str | None = None) -> None:
     st.session_state.last_won_number = None
     st.session_state.last_sound = None
     st.session_state.sound_seq = 0
+    st.session_state.show_balloons = False
     low, high = (0, 9) if st.session_state.range_mode == "0-9" else (10, 20)
     st.session_state.feedback = custom_msg or (
         f"{low} se {high} ke darmiyan number guess karen!"
@@ -279,6 +280,8 @@ if "last_sound" not in st.session_state:
     st.session_state.last_sound = None
 if "sound_seq" not in st.session_state:
     st.session_state.sound_seq = 0
+if "show_balloons" not in st.session_state:
+    st.session_state.show_balloons = False
 if "feedback" not in st.session_state:
     st.session_state.feedback = "0 se 9 ke darmiyan number guess karen!"
 
@@ -296,18 +299,17 @@ def handle_guess(num: int) -> None:
     if st.session_state.round_failed or num in st.session_state.wrong_guesses:
         return
 
-    # Play tick on every box click
     trigger_sound("tick")
 
     if num == st.session_state.target_number:
         st.session_state.score += 1
         st.session_state.window_open = True
         st.session_state.last_won_number = num
+        st.session_state.show_balloons = True
         trigger_sound("happy")
         st.session_state.feedback = (
             f"Wah! Sahi number {num} tha! Window khul gayi — ab agla attempt shuru!"
         )
-        st.balloons()
         st.session_state.round_number += 1
         st.session_state.target_number = pick_target()
         st.session_state.attempts_left = st.session_state.max_attempts
@@ -333,6 +335,11 @@ def handle_guess(num: int) -> None:
                 f"{num} par kaata (✖) lag gaya! Sahi number is se {direction} hai."
             )
 
+
+# Trigger balloons once on win render so they don't get cut off by rerun
+if st.session_state.show_balloons:
+    st.balloons()
+    st.session_state.show_balloons = False
 
 # Play latest sound event on render
 play_sound_event(st.session_state.last_sound, st.session_state.sound_seq)
