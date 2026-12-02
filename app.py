@@ -12,47 +12,49 @@ st.markdown(
     """
 <style>
     .stApp {
-        background: linear-gradient(180deg, #e8f4fc 0%, #d4ebf9 100%);
-        color: #0f2942;
+        background:
+            linear-gradient(125deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.05) 35%, rgba(14, 116, 144, 0.14) 70%, rgba(255, 255, 255, 0.35) 100%),
+            linear-gradient(160deg, #bae6fd 0%, #7dd3fc 42%, #38bdf8 78%, #7dd3fc 100%);
+        color: #082f49;
     }
     .game-header {
-        background: #ffffff;
-        border: 1px solid #b8d9f0;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(224, 242, 254, 0.88));
+        border: 1px solid rgba(255, 255, 255, 0.85);
         border-radius: 16px;
         padding: 14px 16px;
         margin-bottom: 12px;
-        box-shadow: 0 4px 14px rgba(15, 41, 66, 0.06);
+        box-shadow: 0 8px 20px rgba(3, 105, 161, 0.16), inset 0 1px 1px rgba(255, 255, 255, 0.95);
     }
     .game-title {
         font-size: 24px;
         font-weight: 800;
-        color: #0b3c6d;
+        color: #0c4a6e;
         margin: 0;
         line-height: 1.25;
     }
     .game-subtitle {
         font-size: 13px;
-        color: #3d648a;
+        color: #0369a1;
         margin-top: 4px;
     }
     .control-card {
-        background: #ffffff;
-        border: 1px solid #c2def2;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(224, 242, 254, 0.85));
+        border: 1px solid rgba(255, 255, 255, 0.85);
         border-radius: 14px;
         padding: 10px 12px;
-        box-shadow: 0 2px 8px rgba(15, 41, 66, 0.04);
+        box-shadow: 0 5px 14px rgba(3, 105, 161, 0.12), inset 0 1px 1px rgba(255, 255, 255, 0.9);
         margin-bottom: 8px;
     }
     .window-outer {
-        background: #ffffff;
-        border: 2px solid #8abbe0;
+        background: linear-gradient(145deg, #f0f9ff, #bae6fd);
+        border: 2px solid #ffffff;
         border-radius: 18px;
         height: 220px;
         padding: 10px;
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 8px 22px rgba(15, 41, 66, 0.09);
+        box-shadow: 0 10px 24px rgba(3, 105, 161, 0.22), inset 0 1px 2px rgba(255, 255, 255, 0.95);
         margin-bottom: 12px;
         overflow: hidden;
     }
@@ -60,8 +62,8 @@ st.markdown(
         width: 100%;
         height: 100%;
         border-radius: 12px;
-        background: linear-gradient(135deg, #1d5fa7 0%, #2563eb 100%);
-        border-bottom: 7px solid #0f3d70;
+        background: linear-gradient(145deg, #0284c7 0%, #0369a1 55%, #0ea5e9 100%);
+        border-bottom: 7px solid #0c4a6e;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -69,12 +71,13 @@ st.markdown(
         color: #ffffff !important;
         text-align: center;
         padding: 8px;
+        box-shadow: inset 0 2px 6px rgba(255, 255, 255, 0.35);
     }
     .window-handle {
         width: 48px;
         height: 6px;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.7);
+        background: rgba(255, 255, 255, 0.75);
         margin-bottom: 10px;
     }
     .window-label {
@@ -91,7 +94,7 @@ st.markdown(
         width: 100%;
         height: 100%;
         border-radius: 12px;
-        background: linear-gradient(135deg, #ecfdf5 0%, #dcfce7 100%);
+        background: linear-gradient(135deg, #ecfdf5 0%, #bbf7d0 100%);
         border: 2px solid #16a34a;
         display: flex;
         flex-direction: column;
@@ -113,33 +116,35 @@ st.markdown(
         margin-top: 6px;
     }
 
-    /* Force high-contrast visible text on all buttons across mobile & dark themes */
+    /* High-contrast metallic sky buttons */
     div.stButton > button {
-        background-color: #ffffff !important;
-        color: #0b3c6d !important;
-        border: 2px solid #7cb3dc !important;
+        background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%) !important;
+        color: #0c4a6e !important;
+        border: 2px solid #38bdf8 !important;
         border-radius: 10px !important;
         font-weight: 800 !important;
         height: 46px !important;
         font-size: 16px !important;
         padding: 0px 6px !important;
         opacity: 1 !important;
+        box-shadow: 0 3px 8px rgba(2, 132, 199, 0.16), inset 0 1px 1px #ffffff !important;
     }
     div.stButton > button:hover {
-        background-color: #dbeafe !important;
-        color: #072849 !important;
-        border-color: #2563eb !important;
+        background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%) !important;
+        color: #082f49 !important;
+        border-color: #0284c7 !important;
     }
     div.stButton > button[kind="primary"] {
-        background-color: #1d5fa7 !important;
+        background: linear-gradient(180deg, #0ea5e9 0%, #0369a1 100%) !important;
         color: #ffffff !important;
-        border: 2px solid #1d5fa7 !important;
+        border: 2px solid #0284c7 !important;
     }
     div.stButton > button:disabled {
-        background-color: #fee2e2 !important;
+        background: linear-gradient(180deg, #fee2e2 0%, #fecaca 100%) !important;
         color: #b91c1c !important;
         border: 2px solid #f87171 !important;
         opacity: 1 !important;
+        box-shadow: none !important;
     }
 </style>
 """,
@@ -147,33 +152,79 @@ st.markdown(
 )
 
 
-def play_happy_sound(trigger_id: int) -> None:
-    """Play a cheerful ascending chime in the browser when a round is won."""
-    if trigger_id <= 0:
+def play_sound_event(sound_type: str | None, trigger_id: int) -> None:
+    """Play tick, bad, or happy sound effects in the browser."""
+    if not sound_type or trigger_id <= 0:
         return
-    components.html(
-        f"""
-        <script>
-        (function() {{
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-            const ctx = new AudioCtx();
-            const notes = [523.25, 659.25, 783.99, 1046.50];
-            notes.forEach((freq, idx) => {{
+
+    if sound_type == "tick":
+        js_body = """
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(920, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(520, ctx.currentTime + 0.045);
+            gain.gain.setValueAtTime(0.001, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + 0.006);
+            gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.05);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(ctx.currentTime);
+            osc.stop(ctx.currentTime + 0.055);
+        """
+    elif sound_type == "bad":
+        js_body = """
+            const notes = [311.13, 233.08]; // Eb4 -> Bb3 descending buzz/tone
+            notes.forEach((freq, idx) => {
                 const osc = ctx.createOscillator();
                 const gain = ctx.createGain();
-                osc.type = "triangle";
+                osc.type = "sawtooth";
                 osc.frequency.value = freq;
-                const start = ctx.currentTime + idx * 0.11;
-                const end = start + 0.22;
+                const start = ctx.currentTime + idx * 0.14;
+                const end = start + 0.18;
                 gain.gain.setValueAtTime(0.001, start);
-                gain.gain.exponentialRampToValueAtTime(0.18, start + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.14, start + 0.02);
                 gain.gain.exponentialRampToValueAtTime(0.0001, end);
                 osc.connect(gain);
                 gain.connect(ctx.destination);
                 osc.start(start);
                 osc.stop(end);
-            }});
+            });
+        """
+    elif sound_type == "happy":
+        js_body = """
+            const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+            notes.forEach((freq, idx) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "triangle";
+                osc.frequency.value = freq;
+                const start = ctx.currentTime + idx * 0.11;
+                const end = start + 0.24;
+                gain.gain.setValueAtTime(0.001, start);
+                gain.gain.exponentialRampToValueAtTime(0.20, start + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0001, end);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(start);
+                osc.stop(end);
+            });
+        """
+    else:
+        return
+
+    components.html(
+        f"""
+        <script>
+        (function() {{
+            // trigger: {trigger_id}
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return;
+            const ctx = new AudioCtx();
+            if (ctx.state === "suspended") {{
+                ctx.resume();
+            }}
+            {js_body}
         }})();
         </script>
         """,
@@ -195,7 +246,8 @@ def reset_full_game(custom_msg: str | None = None) -> None:
     st.session_state.window_open = False
     st.session_state.round_failed = False
     st.session_state.last_won_number = None
-    st.session_state.celebrate_seq = 0
+    st.session_state.last_sound = None
+    st.session_state.sound_seq = 0
     low, high = (0, 9) if st.session_state.range_mode == "0-9" else (10, 20)
     st.session_state.feedback = custom_msg or (
         f"{low} se {high} ke darmiyan number guess karen!"
@@ -223,10 +275,17 @@ if "round_failed" not in st.session_state:
     st.session_state.round_failed = False
 if "last_won_number" not in st.session_state:
     st.session_state.last_won_number = None
-if "celebrate_seq" not in st.session_state:
-    st.session_state.celebrate_seq = 0
+if "last_sound" not in st.session_state:
+    st.session_state.last_sound = None
+if "sound_seq" not in st.session_state:
+    st.session_state.sound_seq = 0
 if "feedback" not in st.session_state:
     st.session_state.feedback = "0 se 9 ke darmiyan number guess karen!"
+
+
+def trigger_sound(kind: str) -> None:
+    st.session_state.last_sound = kind
+    st.session_state.sound_seq += 1
 
 
 def handle_guess(num: int) -> None:
@@ -237,16 +296,18 @@ def handle_guess(num: int) -> None:
     if st.session_state.round_failed or num in st.session_state.wrong_guesses:
         return
 
+    # Play tick on every box click
+    trigger_sound("tick")
+
     if num == st.session_state.target_number:
         st.session_state.score += 1
         st.session_state.window_open = True
         st.session_state.last_won_number = num
-        st.session_state.celebrate_seq += 1
+        trigger_sound("happy")
         st.session_state.feedback = (
             f"Wah! Sahi number {num} tha! Window khul gayi — ab agla attempt shuru!"
         )
         st.balloons()
-        play_happy_sound(st.session_state.celebrate_seq)
         st.session_state.round_number += 1
         st.session_state.target_number = pick_target()
         st.session_state.attempts_left = st.session_state.max_attempts
@@ -255,6 +316,7 @@ def handle_guess(num: int) -> None:
         if num not in st.session_state.wrong_guesses:
             st.session_state.wrong_guesses.append(num)
         st.session_state.attempts_left -= 1
+        trigger_sound("bad")
         if st.session_state.attempts_left <= 0:
             st.session_state.attempts_left = 0
             st.session_state.round_failed = True
@@ -272,12 +334,15 @@ def handle_guess(num: int) -> None:
             )
 
 
+# Play latest sound event on render
+play_sound_event(st.session_state.last_sound, st.session_state.sound_seq)
+
 # --- Header ---
 st.markdown(
     """
     <div class="game-header">
         <div class="game-title">🎯 Hammad Ali Guessing Game</div>
-        <div class="game-subtitle">Window ke peeche chupa number bhoojen aur phuljhadiyon ka maza len!</div>
+        <div class="game-subtitle">Window ke peeche chupa number bhoojen aur balloons ka maza len!</div>
     </div>
     """,
     unsafe_allow_html=True,
@@ -292,6 +357,7 @@ with ctrl_left:
     c_dec, c_inc = st.columns(2)
     with c_dec:
         if st.button("➖", key="att_dec", use_container_width=True):
+            trigger_sound("tick")
             if st.session_state.max_attempts > 1:
                 st.session_state.max_attempts -= 1
                 reset_full_game(
@@ -300,6 +366,7 @@ with ctrl_left:
                 st.rerun()
     with c_inc:
         if st.button("➕", key="att_inc", use_container_width=True):
+            trigger_sound("tick")
             if st.session_state.max_attempts < 10:
                 st.session_state.max_attempts += 1
                 reset_full_game(
@@ -319,6 +386,7 @@ with ctrl_right:
             type="primary" if st.session_state.range_mode == "0-9" else "secondary",
             use_container_width=True,
         ):
+            trigger_sound("tick")
             st.session_state.range_mode = "0-9"
             reset_full_game("Range 0 se 9 set ho gayi. Naya game shuru!")
             st.rerun()
@@ -329,6 +397,7 @@ with ctrl_right:
             type="primary" if st.session_state.range_mode == "10-20" else "secondary",
             use_container_width=True,
         ):
+            trigger_sound("tick")
             st.session_state.range_mode = "10-20"
             reset_full_game("Range 10 se 20 set ho gayi. Naya game shuru!")
             st.rerun()
@@ -401,6 +470,7 @@ with window_col:
         else "🔄 Naya Game"
     )
     if st.button(btn_label, key="action_btn", type="primary", use_container_width=True):
+        trigger_sound("tick")
         if st.session_state.window_open and not st.session_state.round_failed:
             st.session_state.window_open = False
             st.session_state.last_won_number = None
